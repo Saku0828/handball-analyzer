@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ハンドボール データ分析</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>🏐 ハンドボール シュート分析ツール</h1>
+
+  <div class="team-container">
+    <div class="team" id="teamA">
+      <h2>Aチーム</h2>
+      <form>
+        <label>シュート結果：</label>
+        <select id="resultA">
+          <option value="goal">ゴール</option>
+          <option value="miss">失敗</option>
+        </select>
+
+        <label>シューターの位置：</label>
+        <select id="positionA">
+          <option value="pivot">ピヴォット</option>
+          <option value="wing">ウィング</option>
+          <option value="back">バック</option>
+          <option value="7m">7mスロー</option>
+        </select>
+
+        <label>速攻：</label>
+        <select id="fastA">
+          <option value="yes">あり</option>
+          <option value="no">なし</option>
+        </select>
+
+        <label>シュートコース：</label>
+        <select id="courseA">
+          <option value="pull">引っ張り</option>
+          <option value="flow">流し</option>
+          <option value="center">真ん中</option>
+        </select>
+
+        <label>パッシブ：</label>
+        <select id="passiveA">
+          <option value="yes">あり</option>
+          <option value="no">なし</option>
+        </select>
+
+        <button type="button" onclick="addShot('A')">シュートを追加</button>
+      </form>
+
+      <div class="results">
+        <p>総シュート数：<span id="shotsA">0</span></p>
+        <p>ゴール数：<span id="goalsA">0</span></p>
+        <p>シュート決定率：<span id="rateA">0%</span></p>
+        <p>ゴール期待値：<span id="xgA">0</span></p>
+      </div>
+    </div>
+
+    <div class="team" id="teamB">
+      <h2>Bチーム</h2>
+      <form>
+        <label>シュート結果：</label>
+        <select id="resultB">
+          <option value="goal">ゴール</option>
+          <option value="miss">失敗</option>
+        </select>
+
+        <label>シューターの位置：</label>
+        <select id="positionB">
+          <option value="pivot">ピヴォット</option>
+          <option value="wing">ウィング</option>
+          <option value="back">バック</option>
+          <option value="7m">7mスロー</option>
+        </select>
+
+        <label>速攻：</label>
+        <select id="fastB">
+          <option value="yes">あり</option>
+          <option value="no">なし</option>
+        </select>
+
+        <label>シュートコース：</label>
+        <select id="courseB">
+          <option value="pull">引っ張り</option>
+          <option value="flow">流し</option>
+          <option value="center">真ん中</option>
+        </select>
+
+        <label>パッシブ：</label>
+        <select id="passiveB">
+          <option value="yes">あり</option>
+          <option value="no">なし</option>
+        </select>
+
+        <button type="button" onclick="addShot('B')">シュートを追加</button>
+      </form>
+
+      <div class="results">
+        <p>総シュート数：<span id="shotsB">0</span></p>
+        <p>ゴール数：<span id="goalsB">0</span></p>
+        <p>シュート決定率：<span id="rateB">0%</span></p>
+        <p>ゴール期待値：<span id="xgB">0</span></p>
+      </div>
+    </div>
+  </div>
+
+  <h2>📊 チーム比較グラフ</h2>
+  <canvas id="chart" width="600" height="300"></canvas>
+
+  <div class="save-section">
+    <h3>💾 試合データ保存</h3>
+    <input type="text" id="matchName" placeholder="試合名を入力（例：県大会準決勝）">
+    <button type="button" onclick="saveMatchData()">CSVとして保存</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
